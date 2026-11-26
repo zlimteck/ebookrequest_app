@@ -26,6 +26,11 @@ import BookRequest from '../models/BookRequest.js';
 
 const router = express.Router();
 
+// changedBy connus des connecteurs automatiques (statusHistory, entrée 'completed') —
+// voir fourtouticiService.js, annasArchiveService.js, prowlarrDownloadService.js,
+// valentineService.js (auto) et bookRequestController.js ('système', déjà disponible).
+const AUTO_CHANGED_BY = new Set(['fourtoutici', 'annas-archive', 'prowlarr', 'valentine', 'système']);
+
 // ── Vérification doublon ───────────────────────────────────────────────────────
 // Retourne la demande existante (tout utilisateur, y compris soi-même) pour ce
 // titre+auteur, si elle existe. Les demandes annulées sont ignorées (peuvent
@@ -165,10 +170,11 @@ router.get('/activity', requireAuth, async (req, res) => {
         completedAt: r.completedAt,
         category: r.category || 'ebook',
         format: r.format || '',
-        // Le chemin auto (connectorOrchestrator.js) ne pousse jamais d'entrée
-        // statusHistory — sa présence pour 'completed' signale donc un ajout
-        // manuel (admin). Aucune donnée nouvelle nécessaire, juste déductible.
-        origin: (r.statusHistory || []).some(h => h.status === 'completed') ? 'manual' : 'auto',
+        // Les connecteurs automatiques poussent eux aussi une entrée
+        // statusHistory 'completed', identifiable par changedBy — seule une
+        // entrée 'completed' avec un changedBy hors de cette liste (un admin
+        // réel) signale un ajout manuel.
+        origin: (r.statusHistory || []).some(h => h.status === 'completed' && !AUTO_CHANGED_BY.has(h.changedBy)) ? 'manual' : 'auto',
       })),
       total,
       page,
