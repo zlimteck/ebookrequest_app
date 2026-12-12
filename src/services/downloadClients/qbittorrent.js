@@ -13,7 +13,12 @@ async function login(config) {
     validateStatus: () => true,
   });
   const cookie = (res.headers['set-cookie'] || []).map(c => c.split(';')[0]).join('; ');
-  if (res.status !== 200 || !cookie) throw new Error('Authentification qBittorrent échouée');
+  // qBittorrent < 5.2 répond 200 (OK) avec un cookie `SID` sur succès.
+  // qBittorrent >= 5.2 répond 204 (No Content) avec un cookie `QBT_SID_<port>` —
+  // le nom du cookie importe peu ici, on le transmet tel quel.
+  if ((res.status !== 200 && res.status !== 204) || !cookie) {
+    throw new Error('Authentification qBittorrent échouée');
+  }
   return cookie;
 }
 
