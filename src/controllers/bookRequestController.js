@@ -231,7 +231,7 @@ export const createBookRequest = async (req, res) => {
     // Auto-ajouter à la liste de lecture de l'utilisateur
     try {
       const readingEntry = await ReadingList.create({
-        userId: req.user.id,
+        userId: user._id,
         title: newRequest.title,
         author: newRequest.author,
         thumbnail: newRequest.thumbnail || '',
@@ -239,7 +239,7 @@ export const createBookRequest = async (req, res) => {
         requestId: newRequest._id,
         status: 'unread',
       });
-      syncReadingEntryToHardcover(req.user.id, readingEntry).catch(() => {});
+      syncReadingEntryToHardcover(user._id, readingEntry).catch(() => {});
     } catch (readingErr) {
       // Ne pas bloquer la création si l'ajout à la liste échoue
       console.error('Erreur ajout liste de lecture:', readingErr.message);
