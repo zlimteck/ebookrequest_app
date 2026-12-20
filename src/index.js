@@ -379,8 +379,6 @@ async function connectMongoWithRetry() {
   for (let attempt = 1; ; attempt++) {
     try {
       await mongoose.connect(process.env.MONGODB_URI, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
         serverSelectionTimeoutMS: 5000,
       });
       if (attempt > 1) console.log(`[MongoDB] Connecté après ${attempt} tentatives`);

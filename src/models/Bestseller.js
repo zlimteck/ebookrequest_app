@@ -42,9 +42,8 @@ const bestsellerSchema = new mongoose.Schema({
 bestsellerSchema.index({ category: 1, order: 1, active: 1 });
 
 // Middleware pour mettre à jour updatedAt
-bestsellerSchema.pre('save', function(next) {
+bestsellerSchema.pre('save', function() {
   this.updatedAt = Date.now();
-  next();
 });
 
 const Bestseller = mongoose.model('Bestseller', bestsellerSchema);
