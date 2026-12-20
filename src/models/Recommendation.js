@@ -12,8 +12,6 @@ const RecommendationSchema = new mongoose.Schema({
   windowStart: { type: Date, default: Date.now },  // début de la fenêtre courante
 }, { timestamps: false });
 
-RecommendationSchema.index({ user: 1 });
-
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 RecommendationSchema.methods.isWindowExpired = function () {

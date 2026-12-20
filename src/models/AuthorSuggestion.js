@@ -12,8 +12,6 @@ const AuthorSuggestionSchema = new mongoose.Schema({
   windowStart: { type: Date, default: Date.now },
 }, { timestamps: false });
 
-AuthorSuggestionSchema.index({ user: 1 });
-
 AuthorSuggestionSchema.methods.isWindowExpired = function () {
   const windowMs = WINDOW_DAYS * 24 * 60 * 60 * 1000;
   return Date.now() - this.windowStart.getTime() > windowMs;
