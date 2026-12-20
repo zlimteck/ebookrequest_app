@@ -255,20 +255,14 @@ userSchema.index({ email: 1 }, { unique: true, sparse: true });
 userSchema.index({ 'readingShare.token': 1 }, { unique: true, sparse: true });
 
 // Middleware pour hacher le mot de passe avant de sauvegarder
-userSchema.pre('save', async function(next) {
+userSchema.pre('save', async function() {
   // Ne pas hacher le mot de passe s'il n'a pas été modifié
-  if (!this.isModified('password')) return next();
+  if (!this.isModified('password')) return;
 
-  try {
-    const salt = await bcrypt.genSalt(12);
-    this.password = await bcrypt.hash(this.password, salt);
-    if (this.isModified('password') && !this.isNew) {
-      this.passwordChangedAt = Date.now() - 1000;
-    }
-    
-    next();
-  } catch (error) {
-    next(error);
+  const salt = await bcrypt.genSalt(12);
+  this.password = await bcrypt.hash(this.password, salt);
+  if (this.isModified('password') && !this.isNew) {
+    this.passwordChangedAt = Date.now() - 1000;
   }
 });
 

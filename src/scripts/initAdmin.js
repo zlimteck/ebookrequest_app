@@ -13,10 +13,7 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/ebook'
 async function initAdmin() {
   try {
     // Se connecter à la base de données
-    await mongoose.connect(MONGODB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(MONGODB_URI);
 
     console.log('Connecté à la base de données MongoDB');
 
