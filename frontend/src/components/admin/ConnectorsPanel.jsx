@@ -409,7 +409,7 @@ function AnnasArchiveCard() {
                 <span className={annasStatus === 'ok' ? styles.statusDotOk : styles.statusDotError} title={annasStatus === 'ok' ? 'Joignable' : 'Inaccessible'} />
               )}
             </p>
-            <p className={styles.cardDesc}>Recherche et téléchargement automatique via Anna's Archive, en repli si Valentine ne trouve pas le livre. Tente de franchir la protection DDoS-Guard via le solveur, sans succès actuellement : LibGen prend alors le relais.</p>
+            <p className={styles.cardDesc}>Recherche et téléchargement automatique via Anna's Archive, en repli si Valentine ne trouve pas le livre. Le site a fermé son service public : le connecteur est désactivé par défaut, mais reste disponible pour une éventuelle réactivation s'il revient.</p>
           </div>
         </div>
         <label className={styles.switch}>
@@ -420,6 +420,18 @@ function AnnasArchiveCard() {
           />
           <span className={styles.slider} />
         </label>
+      </div>
+
+      <div className={styles.solverWarning}>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '0.1rem' }}>
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>
+          Anna's Archive a fermé son service public. Ce connecteur est désactivé par défaut
+          tant que le site reste indisponible, mais l'intégration est conservée au cas où il
+          reviendrait. <strong>Vous pouvez le réactiver manuellement</strong> à tout moment via
+          l'interrupteur ci-dessus.
+        </span>
       </div>
 
       {config.enabled && annasStatus === 'ok' && !annasSearchable && (
