@@ -11,6 +11,7 @@
 [![Build](https://github.com/zlimteck/ebookrequest_app/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/zlimteck/ebookrequest_app/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub stars](https://img.shields.io/github/stars/zlimteck/ebookrequest_app?style=flat)](https://github.com/zlimteck/ebookrequest_app/stargazers)
+[![App iOS](https://img.shields.io/badge/App%20iOS-ebookrequest__ios__app-black?logo=apple)](https://github.com/zlimteck/ebookrequest_ios_app)
 
 </div>
 
@@ -60,7 +61,7 @@ Gérez les demandes de livres numériques de vos proches, de la soumission jusqu
 - **Notifications :** Email (SMTP), Push web (VAPID), Push natif iOS (APNs, direct ou relais), Apprise
 - **IA :** OpenAI / Ollama / Claude (Anthropic) (recommandations, descriptions)
 - **APIs :** Google Books, Hardcover, Open Library (recherche et métadonnées, avec repli automatique entre les trois)
-- **Connecteurs :** V (téléchargement auto), Fourtoutici (bibliothèque communautaire francophone, API JSON directe sans quota ni anti-bot), Anna's Archive (recherche + téléchargement via solveur anti-bot [actuellement bloqué](#téléchargement)), LibGen (repli sans protection anti-bot), UZ (forums BD/Comics/Mangas/Romans/Livres, recherche seule), Prowlarr (indexeurs torrent/NZB configurés par l'admin, téléchargement torrent uniquement pour le moment via qBittorrent/Transmission/Deluge/rTorrent-ruTorrent), Calibre-Web (envoi + sync étagère Kobo), PreDB.fr (API de vérification de disponibilité)
+- **Connecteurs :** V (téléchargement auto), Fourtoutici (bibliothèque communautaire francophone, API JSON directe sans quota ni anti-bot), Anna's Archive (recherche + téléchargement via solveur anti-bot, [désactivé par défaut depuis la fermeture du site](#téléchargement)), LibGen (repli sans protection anti-bot), UZ (forums BD/Comics/Mangas/Romans/Livres, recherche seule), Prowlarr (indexeurs torrent/NZB configurés par l'admin, téléchargement torrent uniquement pour le moment via qBittorrent/Transmission/Deluge/rTorrent-ruTorrent), Calibre-Web (envoi + sync étagère Kobo), PreDB.fr (API de vérification de disponibilité)
 - **Visionneuse :** PDF (navigateur natif), EPUB (epub.js via react-reader), CBZ/CBR (JSZip)
 - **Conversion :** Calibre (`ebook-convert`) intégré dans l'image Docker EPUB ↔ MOBI, AZW3, FB2 ; CBZ → PDF (JSZip + pdfkit, sans dépendance externe)
 - **Déploiement :** Docker, GitHub Actions, Docker Hub
@@ -81,7 +82,7 @@ Gérez les demandes de livres numériques de vos proches, de la soumission jusqu
 - Soumission admin au nom d'un autre utilisateur
 
 **Téléchargement**
-- Téléchargement automatique via V, avec repli Fourtoutici puis Anna's Archive puis LibGen puis Prowlarr (torrent, dernier recours)
+- Téléchargement automatique via V, avec repli Fourtoutici puis Anna's Archive (désactivé par défaut, voir ci-dessous) puis LibGen puis Prowlarr (torrent, dernier recours)
 - Recherche manuelle sur les connecteurs depuis le panel admin une section par source (V, Fourtoutici, Anna's Archive, LibGen, UZ, Prowlarr), interrogées en parallèle
 - **Fourtoutici :** site communautaire francophone sans ordre fiable titre/auteur dans ses noms de fichiers, désambiguïsation automatique en plusieurs niveaux (règle des articles, vérification croisée Google Books, repli local), avec bouton d'inversion manuelle en dernier recours si le résultat reste incorrect
 - **UZ :** recherche seule (BD/Comics/Mangas/Romans/Livres), le forum ne liste que des liens vers des hébergeurs tiers, téléchargement manuel par l'admin depuis le lien du topic
@@ -93,20 +94,10 @@ Gérez les demandes de livres numériques de vos proches, de la soumission jusqu
 - Envoi manuel d'un ebook déjà téléchargé par email (en pièce jointe), vers sa propre adresse ou une adresse libre, utile pour dépanner un proche sans lui créer de compte. Limité par utilisateur (configurable par un admin, illimité pour les admins) pour protéger le serveur mail partagé de l'instance contre un abus
 
 > [!WARNING]
-> **Anna's Archive est actuellement inutilisable en automatique.** Le site a toujours été derrière
-> DDoS-Guard, mais la protection s'est nettement renforcée courant août 2026 :
-> - `/search`, jusqu'ici accessible en HTTP direct, renvoie désormais un challenge (403) ;
-> - le challenge des pages de téléchargement, que le solveur franchissait auparavant, ne passe plus.
->
-> Les solveurs libres testés (FlareSolverr, [Byparr](https://github.com/ThePhaseless/Byparr),
-> [Trawl](https://github.com/germondai/trawl), forks basés sur nodriver/undetected-chromedriver)
-> échouent tous : ils ciblent Cloudflare/Akamai/Imperva, pas DDoS-Guard. Le proxy sortant
-> (y compris appliqué au navigateur du solveur) ne change rien.
->
-> En attendant une solution, l'application le signale explicitement plutôt que d'échouer
-> silencieusement : bandeau d'avertissement sur la carte du connecteur, statut orange dans
-> Santé des services, et lien de recherche manuelle dans la modale (un navigateur classique
-> passe le challenge sans problème). **LibGen prend le relais** pour la recherche et le
+> **Anna's Archive a fermé son service public** et le connecteur est désormais désactivé par
+> défaut (bandeau d'information dans Admin → Connecteurs). L'intégration est conservée telle
+> quelle au cas où le site reviendrait : un admin peut la réactiver manuellement à tout moment,
+> aucune suppression de code n'a été faite. **LibGen prend le relais** pour la recherche et le
 > téléchargement automatique, il n'a aucune protection anti-bot et partage les mêmes
 > empreintes MD5, mais sa couverture se limite aux romans et ouvrages : ni BD, ni comics, ni mangas.
 
@@ -201,7 +192,7 @@ Gérez les demandes de livres numériques de vos proches, de la soumission jusqu
 
 ## App iOS
 
-Une app iOS native existe pour EbookRequest, distribuée en IPA non signée via une source [AltStore](https://altstore.io) dédiée.
+Une app iOS native existe pour EbookRequest ([code source](https://github.com/zlimteck/ebookrequest_ios_app)), distribuée en IPA non signée via une source [AltStore](https://altstore.io) dédiée.
 
 [<img src="screenshots/altstore-badge-dark.png" alt="Download on AltStore" width="180" />](https://altstore.io/source/repository.ebookrequest.fr)
 
